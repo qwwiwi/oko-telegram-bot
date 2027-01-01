@@ -21,7 +21,8 @@ from archive.worker import Worker
 
 
 def main():
-    root = Path(os.environ["ARCHIVE_DISPOSABLE_TEST_ROOT"]) / "smoke"
+    # The product refuses symlinks in storage paths, and macOS TMPDIR is behind one.
+    root = Path(os.environ["ARCHIVE_DISPOSABLE_TEST_ROOT"]).resolve() / "smoke"
     root.mkdir(mode=0o700)
     dsn = os.environ["ARCHIVE_DISPOSABLE_TEST_DSN"]
     token = "s" * 32
